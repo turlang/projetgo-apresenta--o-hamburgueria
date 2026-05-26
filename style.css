@@ -1,0 +1,301 @@
+/* Reset básico para consistência total */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-main: #000000; /* Fundo totalmente preto igual à imagem */
+  --bg-card: #0a0a0c; /* Fundo levemente cinza escuro para os cards */
+  --clr-neon-green: #7fff00; /* Verde-limão elétrico dos botões e preços */
+  --clr-purple-border: #4b0082; /* Borda roxa dos cards */
+  --clr-purple-hover: #8a2be2; /* Borda roxa brilhante no hover */
+  --clr-white: #ffffff;
+  --clr-text-gray: #a0a0a5;
+  
+  --radius-md: 10px;
+  --font-main: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--clr-white);
+  font-family: var(--font-main);
+  line-height: 1.4;
+  padding: 2rem 1rem;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Menu de Navegação Superior (Botões em Grid igual ao exemplo) */
+.controls-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+/* Botões Verde-Limão Estilo Gamer */
+.btn-nav {
+  background-color: #94eb24; /* Tom exato de verde limão da imagem */
+  color: #000000;
+  border: none;
+  padding: 0.8rem 1rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-nav span {
+  font-size: 0.85rem;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.btn-nav:hover {
+  background-color: #a4fa34;
+  transform: translateY(-2px);
+}
+
+/* Botão de reset com tom diferenciado para segurança visual */
+.btn-nav.btn-reset {
+  background-color: #ffbd00;
+}
+.btn-nav.btn-reset:hover {
+  background-color: #ffcd38;
+}
+
+/* Container de Filtro Dropdown */
+.filter-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+  font-weight: 600;
+  color: var(--clr-text-gray);
+}
+
+.filter-select {
+  padding: 0.5rem 1.2rem;
+  font-size: 1rem;
+  border: 1px solid var(--clr-purple-border);
+  border-radius: 6px;
+  background-color: var(--bg-card);
+  color: var(--clr-white);
+  outline: none;
+  cursor: pointer;
+}
+
+.filter-select:focus {
+  border-color: var(--clr-neon-green);
+}
+
+/* Painel de Exibição dos Itens */
+.dashboard-content {
+  min-height: 400px;
+}
+
+/* Grid Principal de Hambúrgueres */
+.burger-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2.5rem;
+}
+
+/* Card com Borda Roxa idêntico à imagem */
+.burger-card {
+  background-color: var(--bg-card);
+  border: 2px solid var(--clr-purple-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.burger-card:hover {
+  border-color: var(--clr-purple-hover);
+  transform: translateY(-4px);
+}
+
+/* Identificador numérico sutil */
+.id-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: rgba(0, 0, 0, 0.75);
+  color: var(--clr-text-gray);
+  padding: 0.2rem 0.5rem;
+  font-size: 0.7rem;
+  font-weight: bold;
+  border-radius: 4px;
+  z-index: 2;
+}
+
+/* Caixa da Imagem */
+.burger-image-wrapper {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  background-color: #111;
+}
+
+.burger-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Faz a foto preencher perfeitamente igual ao exemplo */
+}
+
+/* Detalhes de Informação internos do Card */
+.burger-info {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.burger-info h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--clr-white);
+  margin-bottom: 0.2rem;
+}
+
+.badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 1rem;
+}
+.badge-bovino { color: #ff4a4a; }
+.badge-frango { color: #ffb703; }
+.badge-vegetariano { color: #2a9d8f; }
+
+/* Controles de Dados Internos */
+.burger-data {
+  margin-top: auto;
+  border-top: 1px solid #1f1f25;
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+/* Linha de Preço (Verde Limão em Destaque) */
+.price-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price-group label {
+  color: var(--clr-text-gray);
+  font-size: 0.95rem;
+}
+
+.price-display {
+  color: var(--clr-neon-green); /* Cor verde limão igual à imagem */
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+/* Campo numérico embutido discreto para alteração de preço */
+.input-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--clr-text-gray);
+}
+
+.card-input {
+  width: 85px;
+  padding: 0.25rem;
+  border: 1px solid var(--clr-purple-border);
+  border-radius: 4px;
+  background-color: var(--bg-main);
+  color: var(--clr-white);
+  text-align: center;
+}
+
+/* Linha de Controle de Estoque */
+.stock-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: var(--clr-text-gray);
+}
+
+.stock-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.btn-qty {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--clr-purple-border);
+  background-color: var(--bg-main);
+  color: var(--clr-white);
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-qty:hover {
+  border-color: var(--clr-neon-green);
+  color: var(--clr-neon-green);
+}
+
+.stock-display {
+  font-weight: bold;
+  color: var(--clr-white);
+  min-width: 40px;
+  text-align: center;
+}
+
+/* Painel de exibição do cálculo acumulado (Reduce) */
+.metric-container {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+.metric-box {
+  text-align: center;
+  padding: 2.5rem;
+  background-color: var(--bg-card);
+  border: 2px dashed var(--clr-purple-border);
+  border-radius: var(--radius-md);
+  width: 100%;
+  max-width: 450px;
+}
+
+.metric-title {
+  font-size: 1rem;
+  color: var(--clr-text-gray);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.metric-value {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--clr-neon-green);
+  margin-top: 0.5rem;
+}

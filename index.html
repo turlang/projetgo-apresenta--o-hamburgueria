@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dev Burger - Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <!-- Botões Superiores no estilo Verde Limão da imagem -->
+    <nav class="controls-nav" aria-label="Ações do Dashboard">
+      <button class="btn-nav" id="btn-brutos">Preços Brutos<br><span>ForEach</span></button>
+      <button class="btn-nav" id="btn-desconto">Desconto 10%<br><span>Map</span></button>
+      <button class="btn-nav" id="btn-soma">Somar tudo<br><span>Reduce</span></button>
+      <button class="btn-nav" id="btn-estoque">Abastecer<br><span>Estoque (+5)</span></button>
+      <button class="btn-nav btn-reset" id="btn-reset-estoque">Resetar<br><span>Estoque</span></button>
+    </nav>
+
+    <!-- Filtro estilizado integrado ao Dark Mode -->
+    <div class="filter-container">
+      <label for="select-categoria">Filtrar por Tipo (Filter):</label>
+      <select id="select-categoria" class="filter-select">
+        <option value="todos">Todos os Produtos</option>
+        <option value="bovino">Bovinos</option>
+        <option value="frango">Frangos</option>
+        <option value="vegetariano">Vegetarianos</option>
+      </select>
+    </div>
+
+    <!-- Container Principal do Painel -->
+    <main class="dashboard-content" id="dashboard-view" aria-live="polite">
+      <!-- Os cards de hambúrguer entram aqui dinamicamente -->
+    </main>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
